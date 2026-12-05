@@ -3,8 +3,8 @@ id: fine-tuning-evals
 title: Fine-tuning evals
 area: 7-training-and-lifecycle
 status: draft
-last_reviewed: 2026-10-28
-sources: [S143, S144, S145, S148, S152, S155, S247, S254, S257, S462]
+last_reviewed: 2026-12-05
+sources: [S143, S144, S145, S148, S152, S155, S247, S254, S257, S462, S583]
 related: [post-training-evals, golden-datasets, eval-driven-development, regression-on-upgrade, data-contamination, statistical-treatment-of-evals, judge-calibration]
 ---
 
@@ -50,6 +50,7 @@ Ship C only if C beats A on the held-out set by more than the run-to-run spread,
 - **Amazon, 2025-12:** the service card says customization "can impact safety, fairness and other properties of the new model", that Amazon's adaptation method aims to minimise changes to built-in protections, and that "After any customization, customers should test their model according to their own responsible AI policies" [S257].
 - **Amazon, 2026-09:** the framework lists "Fine-tuning Safeguards" and says Amazon observes "signals in the fine-tuning recipe" that could raise misalignment and takes "corrective actions" [S254].
 - **UK AISI, 2026-10:** filtering viral sequences out of pretraining for protein models from 8M to 3B parameters reduced viral-protein performance, but continued fine-tuning on the withheld data completely restored it for about $80 of H100 compute at 3B; AISI concludes that "filtering raises the cost of recovering a capability rather than removing it permanently" [S462].
+- **NVIDIA, 2026-11:** a walkthrough that post-trains a computer-use model with RL, a verifier scoring each completed attempt, for a support-request workflow in a browser-based test application then evaluates the original and customized models on test tasks kept out of training and checkpoint selection: task success rises from 50% to 85% across 20 held-out tasks, and the customized model succeeds on 7 tasks that the original model failed and regresses on 0 [S583].
 
 ## Pitfalls
 1. **No base-plus-prompt arm.** The delta is measured against nothing [S145].
@@ -72,3 +73,4 @@ None yet.
 - [S257] Amazon Nova 2 Lite, AWS AI Service Card, AWS, living
 - [S254] Amazon's Frontier Model Safety Framework (September 2026 update), Amazon, 2026-09-17
 - [S462] Pretraining data filtering in open-weight biological models, UK AI Security Institute, 2026-10-26
+- [S583] Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents, NVIDIA (Chris Alexiuk), 2026-11-30
