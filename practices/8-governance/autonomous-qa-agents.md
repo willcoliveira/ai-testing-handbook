@@ -3,8 +3,8 @@ id: autonomous-qa-agents
 title: Autonomous QA agents
 area: 8-governance
 status: draft
-last_reviewed: 2026-09-28
-sources: [S158, S160, S161, S163, S164, S166, S167, S168, S169, S282]
+last_reviewed: 2026-12-05
+sources: [S158, S160, S161, S163, S164, S166, S167, S168, S169, S282, S580, S581]
 related: [human-in-the-loop, ai-generated-tests, agent-evals, prompt-injection, guardrails, standards-and-regulation]
 ---
 
@@ -45,6 +45,8 @@ A charter has ten parts. Write all ten before the first run.
 - **EU AI Office, July 2025:** for systemic-risk models, a Safety and Security Framework must include "systemic risk acceptance criteria" and responsibility allocation (Measure 1.1) and be reassessed every 12 months (Measure 1.3); the same shape, at a smaller scale, is a charter [S161].
 - **metacto (practitioner), July 2026:** the red lane (auth, payments, PII, migrations, infrastructure, public APIs) is "AI may draft only" [S169].
 - **OWASP GenAI Security Project, 2026-09:** the Agent Control Standard asks for agents that are inspectable, traceable and instrumentable across enterprise environments [S282].
+- **arXiv, 2026-11:** A11yDetectBench converts human-reviewed accessibility records into executable tasks on WebArena applications that ask a browser agent for a structured issue report or a no-issue verdict, 686 task definitions across Shopping, Shopping Admin, GitLab and Reddit covering selected reviewed issues, no-issue controls generated from reviewer-checked repairs, and issue-list reporting; using browser-use as a representative open-source framework, the authors find current agents are not yet reliable accessibility issue reporters: they can report some reviewed issues when the target and check guidelines are explicit, but performance drops when the relevant targets are not given in the prompt, the check scope broadens, or the task requires an issue list without extra unmatched reports [S580].
+- **arXiv, 2026-11:** GUITAR-Bench evaluates GUI agents on traversal testing, exploring an application through its GUI and reporting defective behaviour, which needs efficient exploration and oracle construction rather than a given test oracle, on 20 web apps with 95 verified defects synthesized from patterns mined from 3k+ real bug fixes, with each resulting symptom validated through differential replay; recall ranges from 6.3% to 72.6% across agents using popular models, and the strongest, Claude Code backed by Opus 5.5, misses 27.4% of the defects [S581].
 
 ## Pitfalls
 1. Charter in the prompt only. The agent will read it and then be told otherwise by a web page or a fixture. Enforce no-go layers with deny rules and code owners [S167] [S168].
@@ -68,3 +70,5 @@ On a platform with payment features a charter-governed coverage agent was design
 - [S168] About protected branches, GitHub Docs, living.
 - [S169] Establishing code review standards for AI-generated code, metacto, 8 July 2026.
 - [S282] Agent Control Standard (ACS), OWASP GenAI Security Project, 2026-09-01
+- [S580] Can Browser Agents Detect Accessibility Issues? An Interaction-Aware Benchmark for Web Accessibility Testing, arXiv 2611.35506, 2026-11-26
+- [S581] GUITAR-Bench: Benchmarking GUI Agents for Oracle-Free Traversal Testing with Synthesized Defects, arXiv 2611.35635, 2026-11-26

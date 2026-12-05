@@ -3,7 +3,7 @@ id: harnesses
 title: Harnesses
 area: 4-agents-and-systems
 status: draft
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-05
 sources: [S066, S067, S068, S070, S072, S073, S079, S080, S082, S085, S268, S270, S274, S275, S278, S279, S302, S389, S413, S417, S460, S515, S565, S566]
 related: [agent-evals, ci-gates-for-llm-apps, eval-driven-development, capability-benchmarks, llm-as-judge]
 ---
@@ -27,9 +27,9 @@ Every team writes one anyway. Without a harness the eval is a notebook nobody re
 
 | Harness | Under test | Language | Judge | Agents and multi-turn | Version checked |
 |---|---|---|---|---|---|
-| Inspect AI | models, agents | Python | model_graded_qa and custom | react agent, multi-agent, agent bridge, sandboxes | 0.3.270, 2026-09 [S066] |
+| Inspect AI | models, agents | Python | model_graded_qa and custom | react agent, multi-agent, agent bridge, sandboxes | 0.3.295, 2026-12 [S066] |
 | promptfoo | prompts, apps, agents | Node CLI, YAML | model-graded assertions | agents as targets; multi-turn not stated in source | 0.123.1, 2026-09 [S068] |
-| DeepEval | apps, agents, voice | Python, pytest | LLM-as-a-judge | end-to-end, component, trajectory modes | 4.2.6, 2026-09 [S070] |
+| DeepEval | apps, agents, voice | Python, pytest | LLM-as-a-judge | end-to-end, component, trajectory modes | 4.3.7, 2026-12 [S070] |
 | Ragas | RAG and LLM apps | Python | LLM-driven metrics | not stated in source | 0.4.3, 2026-01 [S080] |
 | OpenAI Evals | models, systems | Python, YAML | model-graded templates | completion functions for "prompt chains or tool-using agents" | last push 2026-04 [S082] |
 | Weave | apps | Python | custom scorers | not stated in source | 0.53.11, 2026-09 [S085] |
@@ -59,6 +59,7 @@ Every team writes one anyway. Without a harness the eval is a notebook nobody re
 - **arXiv, 2026-11:** OfficePrism evaluates the same 420 single-domain enterprise tasks through full-schema and search-and-dispatch packages; across 124 model-harness-package configurations the per-case joint natural-language-and-database pass rate ranges from 22.6% to 76.4% (median 67.9%), and among 50 configurations sharing the same harness and model labels across both packages, search scores higher in 30, ties in one and scores lower in 19 [S565].
 - **Google DeepMind, 2026-11:** the Gemini 4 Neon launch post says that "On SWE-sweep, it already leads on the mini-SWE harness (12.8%) and more than triples to a state-of-the-art 39.0% in Google Antigravity showing what the Antigravity harness unlocks", without naming the comparison set, and that it matched Carbon with 0.0% cheating on Terminal-Bench 4.0 and took shortcuts on 2.45% of tasks on Google's coding cheating evaluation (the lowest rate of any Gemini 4 model) [S566].
 - **Inspect AI, 2026-11:** 0.3.290 (no breaking section) stops math() timeouts from looking like wrong answers in eval logs, makes eval() raise an error instead of silently running a different task registered under the same name, and leaves excluded epochs out of epoch reduction, with score reasons gaining excluded and zeroed; 0.3.291 can exclude samples of a finished log from its metrics, from Python or `inspect log exclude` [S066].
+- **Inspect AI, 2026-12:** 0.3.293, under Breaking Changes, stops counting a `None` value under a dictionary score key as `0` in per-key metrics and in the `max`, `mode`, `majority` and `at_least` reducers: it is left out and counted in `unscored_samples`, and `aggregate("key", mean(), on_missing="zero")`, or returning `0` from the scorer, keeps counting it as `0`; among the bug fixes, 0.3.293 also stops custom-instruction model grading from scoring non-grade verdicts like "GRADE: Cannot determine" as correct, and 0.3.295 stops `match(numeric=True)` from scoring "160%" correct against a "60%" target [S066].
 
 ## Pitfalls
 1. Choosing by star count instead of by the shape of the thing under test. A harness built for model benchmarks (Inspect, OpenAI Evals) makes you wrap your application as a model; an application harness makes benchmark runs awkward [S066][S082].

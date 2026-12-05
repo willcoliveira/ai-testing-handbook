@@ -3,7 +3,7 @@ id: judge-calibration
 title: Judge calibration
 area: 3-judging
 status: draft
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-05
 sources: [S051, S052, S053, S054, S056, S057, S059, S060, S062, S063, S064, S065, S251, S252, S255, S257, S303, S320, S388, S391, S429, S482, S491, S510, S556]
 related: [llm-as-judge, human-annotation, rubrics-and-pairwise, statistical-treatment-of-evals, non-determinism-and-pass-rates]
 ---
@@ -23,7 +23,7 @@ An uncalibrated judge is an unmeasured guess, and its errors are not symmetric. 
 4. Compute agreement on the test set. For two raters and nominal labels, Cohen's kappa corrects raw agreement for chance [S062]. For more than two raters, ordinal or interval scores, or missing labels, Krippendorff's alpha applies with one formula and no minimum sample size [S064]. Langfuse's Score Analytics compares judge scores with human annotation using Cohen's kappa and a confusion matrix [S056].
 5. Decide what is enough against a stated bar, not a table. Landis and Koch's bands (0.61 to 0.80 substantial) are widely cited, but the encyclopedia entry records that they supplied no evidence for them [S062]. McHugh's table calls 0.80 to 0.90 strong and says low agreement is not acceptable in healthcare or clinical research [S063]. Krippendorff's convention is to rely on data at alpha of at least 0.800, treat 0.667 to 0.800 as tentative, and discard below 0.667 [S065]. A practical bar: the judge must match or approach the human-human agreement measured on the same set [S051], and the true negative rate on defects must be high enough for the decision the judge gates.
 6. Count Unable to Verify as its own class. Do not fold it into pass. Report its rate. If the judge says it often, the transcript or the criterion is missing evidence, not the judge.
-7. For a pairwise judge, run the swap test: the share of items where the verdict survives swapping the candidates is the position consistency figure to report [S051]. For a preference judge, check its correlation against an independent human preference source after controlling for length [S060].
+7. For a pairwise judge, run the swap test: the share of items where the verdict survives swapping the candidates is the position consistency figure to report [S051]. A 2026 study argues that, "Under the Bradley--Terry geometry underlying pairwise aggregation", position bias, transitivity and pairwise agreement are each "dominated by close-rank-gap pairs"; in a controlled simulation and two human-rated corpora "the proxies correlate only weakly with ranking accuracy against gold", and it recommends "rank-gap-conditional metrics, ideally against human rankings" [S320]. For a preference judge, check its correlation against an independent human preference source after controlling for length [S060].
 8. Recalibrate at regular intervals and whenever something material changes: the judge model, the judge prompt, the system prompt, or the criteria [S052]. Expect the criteria themselves to move as graders see more outputs [S053], and record the rubric version with each number.
 
 ## Who does it (sourced)
