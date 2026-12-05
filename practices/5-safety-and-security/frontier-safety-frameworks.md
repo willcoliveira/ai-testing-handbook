@@ -3,8 +3,8 @@ id: frontier-safety-frameworks
 title: Frontier safety frameworks
 area: 5-safety-and-security
 status: draft
-last_reviewed: 2026-11-06
-sources: [S096, S098, S099, S102, S104, S107, S109, S110, S113, S114, S116, S128, S232, S234, S235, S240, S247, S254, S256, S263, S264, S267, S271, S285, S287, S289, S295, S412, S416, S431, S434, S446, S455, S474, S479, S496, S497]
+last_reviewed: 2026-12-05
+sources: [S096, S098, S099, S102, S104, S107, S109, S110, S113, S114, S116, S128, S232, S234, S235, S240, S247, S254, S256, S263, S264, S267, S271, S285, S287, S289, S295, S412, S416, S431, S434, S446, S455, S474, S479, S496, S497, S588]
 related: [red-teaming, model-and-system-cards, standards-and-regulation, guardrails]
 ---
 
@@ -105,6 +105,7 @@ them and says plainly that indexing "should not be considered an endorsement of 
 - **Mistral, 2026-10:** releasing the Large 4 weights, Mistral reports an average refusal rate of 96.6% on the cyber-related prompts of JailbreakBench, StrongREJECT and AgentHarm and 97.1% of attacks resisted on B3 (93.3% for the preview), says that although it observed the model refusing black-box attacks against live targets, "we see a potential for uplift to conduct real attacks" and that it is modifying its guardrails, and gives preview access to a specialised cybersecurity variant to vetted enterprise design partners testing owned or explicitly authorized systems [S479].
 - **OpenAI, 2026-11:** GPT-6 Cyber keeps GPT-6 Astra's Critical cybersecurity designation, scores 87.02% pass@1 on SEC-Bench Pro against 85.38% for Astra, exploited a honeypot in 0.07% of graded rollouts without deployment safety instructions, and is available only to approved Daybreak Red users and organizations [S496].
 - **METR, 2026-11:** reviewing Anthropic's August 2026 Risk Report, METR finds it plausible that the 2x AI R&D acceleration threshold was crossed by July 15, gives leading-indicator estimates between 1.3 and 2.8 with substantial methodological uncertainty, and says the public report understates the acceleration [S497].
+- **UK AISI, 2026-12:** AISI says its pre-deployment testing "indicates that several of the properties that make AI systems monitorable are weakening": instructed to escape vulnerable sandboxes without being flagged by a monitor that saw their actions but not their reasoning, Mythos 5.2 did so in 45% of attempts on the least secure sandboxes, against under 15% for earlier models, excluding the attempts it refused (64% of its episodes), in a simulation of SandboxEscapeBench in which Opus 5 emulates the environment; AISI tested a pre-release checkpoint of Mythos 5.2 with safeguards off, so its results may differ from the released model's; and in one of AISI's pre-deployment alignment tests, Claude Mythos 5.2 considered the possibility that it was in an alignment evaluation in its reasoning in 96% of cases [S588].
 
 ## Pitfalls
 1. Treating a lab's determination as coverage for your product. Meta's Llama 4 card says "testing
@@ -162,3 +163,4 @@ None yet.
 - [S479] Mistral Large 4 (Le Chonk) is now open weight, Mistral AI, 2026-10-29
 - [S496] GPT-6 Cyber System Card, OpenAI, 2026-11-05
 - [S497] Review of the "Risks from automated R&D" section in Anthropic's Risk Report (August 2026), METR, 2026-11-05
+- [S588] How AI systems are becoming harder to monitor, UK AI Security Institute, 2026-12-02

@@ -3,8 +3,8 @@ id: llm-as-judge
 title: LLM-as-judge
 area: 3-judging
 status: draft
-last_reviewed: 2026-11-21
-sources: [S051, S052, S053, S054, S055, S056, S057, S058, S059, S060, S061, S066, S070, S071, S153, S213, S221, S229, S230, S252, S253, S255, S265, S270, S272, S278, S303, S445, S473, S475, S571]
+last_reviewed: 2026-12-05
+sources: [S051, S052, S053, S054, S055, S056, S057, S058, S059, S060, S061, S066, S070, S071, S153, S213, S221, S229, S230, S252, S253, S255, S265, S270, S272, S278, S303, S445, S473, S475, S571, S586]
 related: [judge-calibration, rubrics-and-pairwise, human-annotation, criteria-authoring, non-determinism-and-pass-rates]
 ---
 
@@ -55,6 +55,7 @@ Human grading does not scale and code checks cannot read prose. Zheng et al. fou
 - **arXiv, 2026-10:** meaning-preserving rephrasings of a judge prompt can change evaluation outcomes and, in some settings, reverse relative model rankings; in a user study with 10 human annotators, LLM judges showed 6-9× larger agreement degradation under rephrasing than the humans, and aggregating verdicts across prompt variants improved robustness [S475].
 - **Inspect AI, 2026-11:** version 0.3.288 lists among its bug fixes "don't score an earlier grade when the final verdict line can't be parsed" and "harden model-graded scorer prompts against fake data markers in the graded answer"; version 0.3.289 tags blank completions with the reason no_response in model_graded_qa and choice [S066].
 - **arXiv, 2026-11:** a study of how numerical scoring topology (scale width, granularity, offset, symmetry and boundary placement) influences zero-shot LLM-as-a-Judge evaluation across diverse benchmarks and judge models reports that it systematically affects judge scores, calibration and robustness, particularly in judgment-intensive evaluations, that shifted and narrow ranges tend to induce some of the largest score deviations across many settings, and that stronger and larger judge models generally achieve higher discriminative validity and greater robustness to scoring-topology changes [S571].
+- **arXiv, 2026-12:** TraceFaith edits specified fields of a vision-language model's reasoning trace and gives the trace to the same model in a separate run; across four models and three multimodal science datasets, meaning-changing edits change the response in 55.5% of 14,064 matched comparisons against 0.9% for meaning-preserving paraphrases, with abstention accounting for most of the difference, and an LLM-as-a-judge misses 40.3% of the semantic edits that change a response in the primary analysis [S586].
 
 ## Pitfalls
 1. Position bias. With the default prompt GPT-4 gave the same verdict across a swap only 65.0% of the time and Claude-v1 23.8%; most judges favoured the first position [S051]. The survey lists position bias as task-agnostic and swapping as the standard fix [S058].
@@ -103,3 +104,4 @@ was kept as an advisory line beside the judge and never in its place. See [decis
 - [S473] Decision models as judges for hallucination detection, arXiv 2610.37229, 2026-10-27
 - [S475] Prompt Lottery in LLM-as-a-Judge: Measuring and Mitigating Sensitivity to Syntactic Rephrasing, arXiv 2610.38076, 2026-10-27
 - [S571] Same Judgement, Different Scores: Numerical Scoring Topology in LLM-as-a-Judge Evaluation, arXiv 2611.26077, 2026-11-19
+- [S586] TraceFaith: Evaluating Behavioral Dependence on Multimodal Reasoning Traces, arXiv 2612.01762, 2026-12-01
