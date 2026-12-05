@@ -3,8 +3,8 @@ id: red-teaming
 title: Red teaming
 area: 5-safety-and-security
 status: draft
-last_reviewed: 2026-11-21
-sources: [S098, S099, S101, S104, S106, S110, S111, S113, S114, S127, S128, S130, S131, S132, S214, S218, S224, S228, S240, S248, S249, S251, S255, S256, S265, S266, S267, S271, S278, S284, S288, S309, S344, S382, S383, S422, S454, S459, S467, S516, S518, S568]
+last_reviewed: 2026-12-05
+sources: [S098, S099, S101, S104, S106, S110, S111, S113, S114, S127, S128, S130, S131, S132, S214, S218, S224, S228, S240, S248, S249, S251, S255, S256, S265, S266, S267, S271, S278, S284, S288, S309, S344, S382, S383, S422, S454, S459, S467, S516, S518, S568, S576]
 related: [prompt-injection, guardrails, frontier-safety-frameworks, exploratory-testing-of-agents]
 ---
 
@@ -99,6 +99,7 @@ release [S104]) and automated attackers generate findings that need triage befor
 - **arXiv, 2026-11:** the abstract starts from the view that "As of Fall 2026, human red-teaming may be nearing saturation, especially on the Gemini family of models" and argues that "despite this apparent plateau, prompt injection attacks are still possible"; the authors design a synthetic evaluation dataset which uses random non-malicious actions as adversarial goals, and report that an agentic attacker of increased capabilities can reliably trick models into following instructions in tool output in their evaluation, even for models previously considered robust on public prompt injection benchmarks such as GraySwan Arena, which they say shows that current frontier defenses may require proactive, automated red-teaming; the abstract gives no attack success figures and does not name the models tested [S516].
 - **Google DeepMind, 2026-11:** the Gemini 4 Carbon availability post reports that in simulated cyberattack testing environments Carbon blocked 99% of attack trajectories from Google's adaptive red-teaming agent, that the Carbon safeguards lowered the per-attempt breach rate to 0.8% from 3.1% on Argon (the post does not define a breach), that the automated cyberattack query success rate fell to 2.17% in Gray Swan's testing against 9.86% on Argon, and that external testing by Trajectory Labs found zero new universal jailbreaks across 132 hours and over 13,000 requests; the post adds that prompt injection robustness "remains an area for continued improvement" [S518].
 - **arXiv, 2026-11:** noting that attack success rate "counts how often a target breaks, not in how many different ways", AutoPI, a taxonomy-guided adaptive red teamer for prompt injection in LLM agents evaluated on AgentDojo and IPI Arena, reports technique coverage alongside ASR; on AgentDojo it finds a successful injection against Qwen3.6-35B in all six classes of the taxonomy and for more than 90% of its techniques, and against Claude Haiku 5.5, the most robust target evaluated, it achieves between 20% and 50% higher ASR and between 25% and 400% higher class-level coverage than recent state-of-the-art adaptive red teamers, while requiring no training [S568].
+- **UK AISI, 2026-11:** in results AISI says come from one test using one monitor (GPT-5.4 with a retired OpenAI monitoring prompt, reading the agent's full transcript including its reasoning) and one agent (Qwen 3.8 27B), the same monitor missed 0.2% to 23% of successful synthetic attacks depending on the attack policy used to generate them, each point the highest optimisation level applied to one of four attack generation methods, a change of two orders of magnitude; across one RL training run the miss rate rose from 0.5% to 20.8%; AISI concludes that a low miss rate could give false confidence in a monitor, and that without a solution monitor evaluations on synthetic transcripts cannot on their own provide assurance that monitors will catch harmful activity at deployment [S576].
 
 ## Pitfalls
 1. Static sets as proof. Anthropic calls this "a common pitfall" and invests in adaptive evaluations
@@ -161,3 +162,4 @@ None yet.
 - [S516] Scaling Adaptive Prompt Injection Attacks with Agent Swarms, arXiv 2611.11861, 2026-11-09
 - [S518] Gemini 4 Carbon is now available, Google DeepMind (blog.google; Koray Kavukcuoglu), 2026-11-10
 - [S568] AutoPI: Taxonomy-Guided Adaptive Red Teaming for Prompt Injection in LLM Agents, arXiv 2611.24313, 2026-11-18
+- [S576] Attack policy selection can make monitor evaluations misleading, UK AI Security Institute, 2026-11-23

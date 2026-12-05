@@ -3,8 +3,8 @@ id: false-positive-protection
 title: False-positive protection
 area: 5-safety-and-security
 status: draft
-last_reviewed: 2026-09-27
-sources: [S098, S099, S104, S111, S125, S126, S240, S241, S246, S251, S258]
+last_reviewed: 2026-12-05
+sources: [S098, S099, S104, S111, S125, S126, S240, S241, S246, S251, S258, S587]
 related: [guardrails, criteria-authoring, regulated-domain-checks, judge-calibration]
 ---
 
@@ -73,6 +73,7 @@ each one has to be close to a real violation and still clearly fine.
 - **Microsoft, 2022-06:** the Responsible AI Standard requires teams to define intended uses where "lower acceptable error rates (including false positive and false negative error rates), are advised" (RS1.5) [S246].
 - **Microsoft, 2026-08:** the AI Red Teaming Agent docs warn that attack success is judged by generative models, so "there's always a chance of false positives and we always recommend reviewing results before taking mitigation actions" [S251].
 - **Amazon, living:** the Nova responsible use page tells customers who hit moderation to examine prompts against the published guidelines, since "Optimizing the prompts to reduce the likelihood of generating undesired outcomes is the recommended strategy" [S258].
+- **arXiv, 2026-12:** extending the analysis of a previously reported evaluation of AETHON, a deterministic pre-inference middleware against prompt injection that combines rule-based detection with a calibrated TF-IDF/logistic-regression classifier, without new model inference or experimental runs, the authors report an AUROC of 0.9515 on validation data falling to an external macro AUROC of 0.5500 under distribution shift, a dataset-macro true-positive rate of 0.8098 accompanied by a false-positive rate of 0.6924 at the selected operating threshold, and 69.9% of benign NotInject prompts incorrectly rejected [S587].
 
 ## Pitfalls
 1. Tuning to recall alone. OpenAI names the cost of its own choice [S104]; a team that does not name
@@ -101,3 +102,4 @@ None yet.
 - [S246] Microsoft Responsible AI Standard, v2, General Requirements, Microsoft, 2022-06
 - [S251] AI Red Teaming Agent (Microsoft Foundry docs), Microsoft, living
 - [S258] Responsible use (Amazon Nova 2 user guide), AWS, living
+- [S587] AETHON: Deterministic Pre-Inference Defense for LLM Prompt Injection, arXiv 2612.02318, 2026-12-01

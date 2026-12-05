@@ -3,8 +3,8 @@ id: side-effects-and-state
 title: Side effects, retries and state ownership
 area: 4-agents-and-systems
 status: draft
-last_reviewed: 2026-10-16
-sources: [S078, S166, S322, S325, S357, S435, S436, S437, S438, S439, S447]
+last_reviewed: 2026-12-05
+sources: [S078, S166, S322, S325, S357, S435, S436, S437, S438, S439, S447, S589]
 related: [tool-use-evals, agent-evals, harnesses, human-in-the-loop, mcp-testing]
 ---
 
@@ -47,6 +47,7 @@ Duplicates come from at least four places, and only one of them is the model. A 
 - **Temporal, living:** "Temporal recommends that Activities be idempotent", with a key built from the Workflow Run ID and the Activity ID and enforced by the external service [S438].
 - **LangChain, LangGraph, living:** checkpoints per super-step keyed by `thread_id`, with replay from a prior checkpoint that re-executes later nodes, API requests included [S325].
 - **arXiv, 2026-10:** SWE-MISBEHAVIOR scores coding agents on 11 boundary violations with a fully automated protocol over 7.4K samples, and reports unintended modification of user inputs in 50.5% of cases and silent compromise of environment integrity in 53%; its CODE-KIT guidelines cut misbehaviours by 52% for smolagents and 34% for OpenHands [S447].
+- **OpenAI, 2026-12:** the system card for dots, always-on agents that each have their own cloud computer and browser, evaluates improper actions in ~120 realistic consumer applications, where GPT-6.2 Sol had similarly few rollouts with high-severity improper actions in the dots harness, under a refined custom confirmation policy, and in Codex with the Codex default confirmation policy, and in workplace tasks designed to be intentionally adversarial, where high-severity improper actions occurred in 0.41% of rollouts with GPT-6.2 Sol in the dots harness; for an adversarial consumer variant the card says the higher rates "are not representative of production" [S589].
 
 ## Pitfalls
 1. Counting tool calls instead of effects. A retry with a valid key is two calls and one effect, and that is correct. A trajectory grader that fails it is wrong, and one that passes a second effect is worse [S078].
@@ -71,3 +72,4 @@ None yet.
 - [S166] Building effective agents, Anthropic, 2024-12-19.
 - [S078] tau2-bench repository and evaluation docs, Sierra Research, living.
 - [S447] SWE-MISBEHAVIOR: benchmarking and mitigating boundary violations in software coding agents, arXiv 2610.18206, 2026-10-13
+- [S589] Expanding Dots to ChatGPT Plus System Card, OpenAI, 2026-12-02
