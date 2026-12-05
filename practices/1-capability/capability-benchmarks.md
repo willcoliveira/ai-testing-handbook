@@ -19,7 +19,7 @@ Teams choose models, defend upgrades and set expectations with benchmark numbers
 ## How
 Read a benchmark score in six steps.
 
-1. **Name the family and version.** SWE-bench full, Verified or Pro; tau-bench, tau2 or the tau3-labelled repo at v1.0.1, where results from versions before 1.0.1 are not comparable on the banking domain [S012]; BFCL V4, not V3 [S013].
+1. **Name the family and version.** SWE-bench full, Verified or Pro; tau-bench, tau2, or the repo's current τ-bench 2.0, whose "scores are not comparable with 1.x" (the `v1.0.1` tag gives scores comparable with the 1.x leaderboard, and results before 1.0.1 are not comparable on `banking_knowledge`) [S012]; BFCL V4, not V3 [S013].
 2. **Name the grader.** The grader decides what the score can mean.
 
 | Grader | Benchmarks | What a point means |

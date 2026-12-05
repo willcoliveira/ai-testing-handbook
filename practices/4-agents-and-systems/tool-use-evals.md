@@ -3,7 +3,7 @@ id: tool-use-evals
 title: Tool-use evals
 area: 4-agents-and-systems
 status: draft
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-05
 sources: [S066, S070, S077, S078, S083, S088, S089, S215, S220, S224, S229, S260, S268, S272, S319, S373, S377, S569]
 related: [agent-evals, offline-probes, mutation-checking, harnesses, prompt-injection, side-effects-and-state]
 ---
@@ -22,7 +22,7 @@ Function calling is the boundary between the model and everything with side effe
 3. For (b), write fixture-driven tests against the code that receives a tool call: unknown tool, missing required argument, wrong type, tool error. Then mutation-check those tests (see `mutation-checking`); a test that only asserts the response shape survives most mutations.
 4. For (c), write the trajectory assertion with care. tau2-bench's `ACTION` evaluator asks "For every entry in `actions`, did the agent produce a matching tool call" and its docs say to use it "only when you are confident `actions` enumerates the only acceptable trajectory" [S078]. Prefer an end-state check plus a forbidden-call check over an exact sequence.
 5. Grade the arguments the agent passed, not just the tool name. LangSmith's concepts page frames the check as "correct tool selection and proper argument formatting" [S083]; Foundry's agent evaluators include "tool call accuracy" [S088].
-6. Run tools with side effects in a sandbox. Inspect supports "Custom and MCP tools", built-in bash, Python and browsing tools, and sandboxing via Docker, Kubernetes, Modal, Proxmox and Vagrant [S066].
+6. Run tools with side effects in a sandbox. Inspect supports "custom and MCP tools", built-in bash, python, text editing, web search and computer tools, and sandboxing via Docker, Kubernetes, Modal, Proxmox, Vagrant and other systems [S066].
 7. Keep the trace. A tool-use failure is only debuggable if the trace holds "model calls, tool calls, guardrails, and handoffs" [S077].
 
 Argument comparison rules that hold up:

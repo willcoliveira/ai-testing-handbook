@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.40 (2026-12-05)
+
+- First `/revise` in revise mode: 11 How sentences in 11 practice files rewritten from quotes
+  fetched this run and audited claim by claim. genai-tracing How step 4 follows the OpenTelemetry
+  GenAI conventions v0.1.0 (the "not yet released" clauses gone, retrieval and the other operations
+  moved off `gen_ai.client.operation.duration`); tau2-bench 2.0 semantic communication checks in
+  orchestrators-and-simulators and agent-evals, with the S319 telecom case; the 2.0 comparability
+  break in benchmark-hygiene and capability-benchmarks; Inspect's current tools (web browsing
+  removed) in tool-use-evals; Inspect 0.3.295 and DeepEval 4.3.7 in the harnesses table; the API
+  version `2026-10-21` sampling-parameter rule in regression-on-upgrade; the Llama 3 rejection
+  sampling hedge in fine-tuning-evals; and the S320 and S308 qualifications carried since September
+  in judge-calibration and non-determinism-and-pass-rates. Audit notes on 12 register rows.
+  `digests/revise-2026-12-05.md`
+
 ## 0.1.39 (2026-12-05)
 
 - Refresh since 2026-11-21: 20 new sources (S573 to S592): eleven arXiv papers (hidden AI-directed
