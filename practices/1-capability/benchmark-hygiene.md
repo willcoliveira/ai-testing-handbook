@@ -30,7 +30,7 @@ A contaminated or gamed score is worse than no score, because it carries the aut
 
 **D. Test task validity.** SWE-bench Verified was built by three annotators reviewing 1,699 tasks and keeping 500 [S008]. The later audit of the 27.6% of tasks models most often failed still found at least 59.4% with tests that reject functionally correct patches, a floor of 16.4% of the whole set [S028]. Human filtering at construction is not enough; sample the failures of a strong model and re-check the tests. Terminal-Bench 2.0 ships a human-written solution with each task so the tests can be run against a known-good answer [S021].
 
-**E. Pin the version.** A score is a score on a version. The tau2-bench repo went to v1.0.1 in July 2026 and states that results from earlier versions are not comparable on the banking domain [S012]. Write the version string, commit or dataset revision beside every number.
+**E. Pin the version.** A score is a score on a version. The tau2-bench repo went to v1.0.1 in July 2026, after which scores from earlier versions on `banking_knowledge` "must not be compared" with later ones; its 2.0.0 release (October 2026) says "scores are not comparable with 1.x" and points to the `v1.0.1` tag for scores comparable with the 1.x leaderboard [S012]. Write the version string, commit or dataset revision beside every number.
 
 **F. The six questions to ask before quoting a score.** Version and n; grader; contamination window against the model's cutoff; who submitted and how many variants; which harness; and the interval (see `statistical-treatment-of-evals.md`).
 

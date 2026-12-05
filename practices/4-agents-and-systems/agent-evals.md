@@ -3,7 +3,7 @@ id: agent-evals
 title: Agent evals
 area: 4-agents-and-systems
 status: draft
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-05
 sources: [S066, S072, S077, S078, S079, S083, S087, S088, S089, S215, S225, S228, S229, S230, S239, S251, S254, S256, S265, S266, S270, S272, S282, S298, S300, S306, S310, S315, S317, S322, S387, S390, S414, S420, S423, S428, S448, S465, S472, S476, S483, S494, S558, S572]
 related: [harnesses, tool-use-evals, orchestrators-and-simulators, non-determinism-and-pass-rates, criteria-authoring, regulated-domain-checks, side-effects-and-state]
 ---
@@ -18,7 +18,7 @@ A single-turn eval scores one output. An agent's failures live in the sequence: 
 
 ## How
 1. Write the task as inputs plus a criterion you can check without reading the whole transcript. Prefer a state assertion: a record written, a flag set, a state-machine position reached.
-2. Pick a grader per criterion. tau2-bench's reward types are a usable menu: `DB` (end-state hash equals the target), `COMMUNICATE` (every required string appears in the agent's messages), `ENV_ASSERTION` (assertions on the environment after the run), `ACTION` (a specific tool call happened) and `NL_ASSERTION` (an LLM judge, marked experimental) [S078]. Use `ACTION` "only when you are confident `actions` enumerates the only acceptable trajectory" [S078].
+2. Pick a grader per criterion. tau2-bench's reward types are a usable menu: `DB` (end-state hash equals the target), `COMMUNICATE` (every required item was communicated, judged by an LLM by default since 2.0.0, by substring match on request), `ENV_ASSERTION` (assertions on the environment after the run), `ACTION` (a specific tool call happened) and `NL_ASSERTION` (an LLM judge, marked experimental) [S078]. Use `ACTION` "only when you are confident `actions` enumerates the only acceptable trajectory" [S078].
 3. Run more than one trial per task. "Because model outputs vary between runs, we run multiple trials to produce more consistent results" [S079]. Report pass@k when one success is enough (search, drafting). Report pass^k when every run must succeed (customer-facing actions): "pass^k measures the probability that all k trials succeed" [S079].
 4. Keep a transcript grader for what state cannot see: a disallowed action later undone, a policy line said aloud that should not be, a tool called with a secret in an argument. LangSmith's concepts page frames agent checks as "correct tool selection and proper argument formatting or trajectory that the agent took" [S083].
 5. Store every transcript. OpenAI's guide: "A trace captures the end-to-end record of model calls, tool calls, guardrails, and handoffs for one run", and "Graders let you score those traces with structured criteria so you can find regressions and failure modes at scale" [S077].

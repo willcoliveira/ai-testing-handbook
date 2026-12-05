@@ -3,8 +3,8 @@ id: orchestrators-and-simulators
 title: Orchestrators and simulators
 area: 4-agents-and-systems
 status: draft
-last_reviewed: 2026-11-01
-sources: [S072, S073, S078, S079, S093, S094, S095, S325, S326, S392, S449]
+last_reviewed: 2026-12-05
+sources: [S072, S073, S078, S079, S093, S094, S095, S319, S325, S326, S392, S449]
 related: [agent-evals, voice-agent-testing, non-determinism-and-pass-rates, red-teaming, ci-gates-for-llm-apps]
 ---
 
@@ -19,7 +19,7 @@ A scripted multi-turn test breaks the moment the agent rephrases. A simulated us
 ## How
 1. Decide the job first: coverage (find paths you did not script), stress (adversarial personas), or gate (block a release). Only the third needs stability, and it is the one simulators most often fail at.
 2. Give the simulator instructions, a persona and, where the domain needs it, its own tools. tau2-bench constructs `UserSimulator(llm=..., instructions=..., tools=user_tools)` and lets a domain define "a set of user tools for the user simulator" [S078].
-3. Grade the outcome with a state check, not the simulated dialogue. tau2-bench scores on the database end state and on required strings, so a different but correct path through the tools still passes [S078]. Keep transcript grading for policy breaches.
+3. Grade the outcome with a state check, not the simulated dialogue. tau2-bench's reward is the product of the components in a task's `reward_basis`, which defaults to DB and COMMUNICATE, and "any sequence of tool calls that produces an equivalent DB end state passes the DB check" [S078]. Since 2.0.0, "Communication checks are semantic (LLM-judged) by default", with substring matching only on request [S078]. An executable-contract audit found that on "1,120 paths built to isolate the telecom defect" in tau2-bench "the evaluator rewards a refuel of a suspended line and fails the repaired tool", though "No gold trajectory reaches either tau2-bench defect" [S319]. Keep transcript grading for policy breaches.
 4. Measure the simulator before trusting it. Run every scenario several times unchanged and record the pass-rate spread. Then change the agent's prompt in a controlled way and see which scenarios flip. A scenario that flips on an unrelated change is measuring the simulator, not the agent.
 5. Set a stability gate and a cost gate before adoption. Write down the pass-rate threshold across sequential runs, the requirement to survive a controlled prompt change, and the cost per run at the intended cadence. A gate such as over 90 percent across five sequential runs, with a monthly cost estimate, is a reasonable starting point.
 6. For auditing rather than regression, use an auditor agent. Petri "deploys an automated agent to test a target AI system through diverse multi-turn conversations involving simulated users and tools" and scores with LLM judges [S072]. Bloom runs "Understanding, Ideation, Rollout, Judgment" stages and can choose "whether to simulate a user" [S073]. Their output is hypotheses and transcripts, not a pass rate.
@@ -70,3 +70,4 @@ None yet.
 - [S325] Checkpointers (LangGraph), LangChain, living
 - [S392] Argo-Bench: evaluating data agents on enterprise-scale workflows, arXiv 2610.02122, 2026-10-01
 - [S449] Lessons from scaling teams of coding agents: reach the frontier at 30% of the cost, Cohere (Samway, D'souza, Dziri), 2026-10-14
+- [S319] Do Agent Benchmarks Do What They Say? An executable-contract audit of tool-using agent environments, arXiv 2609.37315, 2026-09-29
