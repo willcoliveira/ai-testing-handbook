@@ -3,7 +3,7 @@ id: non-determinism-and-pass-rates
 title: Non-determinism and pass rates
 area: 2-application-evals
 status: draft
-last_reviewed: 2026-10-02
+last_reviewed: 2026-12-05
 sources: [S031, S032, S033, S034, S036, S041, S047, S049, S068, S308]
 related: [statistical-treatment-of-evals, ci-gates-for-llm-apps, regression-on-upgrade, online-evals-and-drift, golden-datasets]
 ---
@@ -34,7 +34,9 @@ depending on the failures you are willing to tolerate" [S036].
 ## How
 1. **Decide per suite whether trials are needed.** Braintrust: if the scorer is deterministic and the task runs
    at temperature 0, "a single trial is fine"; use several trials when the scorer is an LLM judge, temperature is
-   above 0, differences between experiments are small, or the decision is a ship decision [S049]. Anthropic's
+   above 0, differences between experiments are small, or the decision is a ship decision [S049]. One study of
+   coding agents on a single XGBoost task, six agent-model pairings run 52 times each under fixed settings, found that
+   "Identical runs of one pairing varied more than the pairings differed from one another" [S308]. Anthropic's
    consistency criterion asks "How similar do the model's responses need to be for similar types of input?" and
    measures it with cosine similarity across 50 groups of paraphrased FAQs [S031].
 2. **Pick N.** "A trial count of 3 to 5 is a reasonable starting point for most use cases" [S049]. In Braintrust

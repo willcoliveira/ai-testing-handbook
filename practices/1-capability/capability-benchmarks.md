@@ -3,7 +3,7 @@ id: capability-benchmarks
 title: Capability benchmarks and leaderboards
 area: 1-capability
 status: draft
-last_reviewed: 2026-11-13
+last_reviewed: 2026-12-05
 sources: [S001, S002, S003, S006, S007, S008, S009, S010, S011, S012, S013, S014, S015, S016, S017, S018, S019, S020, S021, S022, S023, S024, S026, S027, S028, S029, S215, S219, S220, S225, S230, S239, S241, S247, S248, S255, S260, S266, S272, S274, S276, S277, S278, S318, S424, S463, S485, S488, S517]
 related: [statistical-treatment-of-evals, benchmark-hygiene, agent-evals, tool-use-evals]
 ---
@@ -19,7 +19,7 @@ Teams choose models, defend upgrades and set expectations with benchmark numbers
 ## How
 Read a benchmark score in six steps.
 
-1. **Name the family and version.** SWE-bench full, Verified or Pro; tau-bench, tau2 or the tau3-labelled repo at v1.0.1, where results from versions before 1.0.1 are not comparable on the banking domain [S012]; BFCL V4, not V3 [S013].
+1. **Name the family and version.** SWE-bench full, Verified or Pro; tau-bench, tau2, or the repo's current τ-bench 2.0, whose "scores are not comparable with 1.x" (the `v1.0.1` tag gives scores comparable with the 1.x leaderboard, and results before 1.0.1 are not comparable on `banking_knowledge`) [S012]; BFCL V4, not V3 [S013].
 2. **Name the grader.** The grader decides what the score can mean.
 
 | Grader | Benchmarks | What a point means |

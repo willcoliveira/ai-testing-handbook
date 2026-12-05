@@ -3,7 +3,7 @@ id: harnesses
 title: Harnesses
 area: 4-agents-and-systems
 status: draft
-last_reviewed: 2026-11-21
+last_reviewed: 2026-12-05
 sources: [S066, S067, S068, S070, S072, S073, S079, S080, S082, S085, S268, S270, S274, S275, S278, S279, S302, S389, S413, S417, S460, S515, S565, S566]
 related: [agent-evals, ci-gates-for-llm-apps, eval-driven-development, capability-benchmarks, llm-as-judge]
 ---
@@ -27,9 +27,9 @@ Every team writes one anyway. Without a harness the eval is a notebook nobody re
 
 | Harness | Under test | Language | Judge | Agents and multi-turn | Version checked |
 |---|---|---|---|---|---|
-| Inspect AI | models, agents | Python | model_graded_qa and custom | react agent, multi-agent, agent bridge, sandboxes | 0.3.270, 2026-09 [S066] |
+| Inspect AI | models, agents | Python | model_graded_qa and custom | react agent, multi-agent, agent bridge, sandboxes | 0.3.295, 2026-12 [S066] |
 | promptfoo | prompts, apps, agents | Node CLI, YAML | model-graded assertions | agents as targets; multi-turn not stated in source | 0.123.1, 2026-09 [S068] |
-| DeepEval | apps, agents, voice | Python, pytest | LLM-as-a-judge | end-to-end, component, trajectory modes | 4.2.6, 2026-09 [S070] |
+| DeepEval | apps, agents, voice | Python, pytest | LLM-as-a-judge | end-to-end, component, trajectory modes | 4.3.7, 2026-12 [S070] |
 | Ragas | RAG and LLM apps | Python | LLM-driven metrics | not stated in source | 0.4.3, 2026-01 [S080] |
 | OpenAI Evals | models, systems | Python, YAML | model-graded templates | completion functions for "prompt chains or tool-using agents" | last push 2026-04 [S082] |
 | Weave | apps | Python | custom scorers | not stated in source | 0.53.11, 2026-09 [S085] |
