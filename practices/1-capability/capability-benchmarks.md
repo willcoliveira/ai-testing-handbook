@@ -3,8 +3,8 @@ id: capability-benchmarks
 title: Capability benchmarks and leaderboards
 area: 1-capability
 status: draft
-last_reviewed: 2026-11-13
-sources: [S001, S002, S003, S006, S007, S008, S009, S010, S011, S012, S013, S014, S015, S016, S017, S018, S019, S020, S021, S022, S023, S024, S026, S027, S028, S029, S215, S219, S220, S225, S230, S239, S241, S247, S248, S255, S260, S266, S272, S274, S276, S277, S278, S318, S424, S463, S485, S488, S517]
+last_reviewed: 2026-12-05
+sources: [S001, S002, S003, S006, S007, S008, S009, S010, S011, S012, S013, S014, S015, S016, S017, S018, S019, S020, S021, S022, S023, S024, S026, S027, S028, S029, S215, S219, S220, S225, S230, S239, S241, S247, S248, S255, S260, S266, S272, S274, S276, S277, S278, S318, S424, S463, S485, S488, S517, S585]
 related: [statistical-treatment-of-evals, benchmark-hygiene, agent-evals, tool-use-evals]
 ---
 
@@ -71,6 +71,7 @@ Then map the benchmark to your need. Knowledge and reasoning: MMLU-Pro, GPQA, HL
 - **arXiv, 2026-11:** CrossSWE's 171 cross-repository tasks over 165 repositories leave the strongest of five models, GPT-6.1 Sol, at 58.48% Pass@1, with cross-repository inconsistency the most common failure (44.2%) [S485].
 - **arXiv, 2026-11:** SLATE runs about 1,000 e-commerce tools against a deterministic simulator that returns recorded outputs for matching calls, and the best of six open decision models (3B to 12B) completes 5.0% of tasks [S488].
 - **Google DeepMind, 2026-11:** the Multimodal Knowledge Agent (MKA) benchmark, launched with Artificial Analysis, has a 200-task evaluation set created by domain experts across 10 verticals and 83 occupations, each task with an expert-written rubric of roughly 70 yes/no checks weighted 75% on factual accuracy and 25% on visual design; an agentic autorater built on a non-Google model grades each deliverable, and domain experts who graded model outputs themselves agreed with it 96% of the time (the post does not say on how many outputs); Artificial Analysis runs the set and keeps it private, and every model runs in the same open-source harness with the same tools, sandbox and turn budget [S517].
+- **UK AISI, 2026-12:** with cyber safeguards disabled, GPT-6.2 Astra solved AISI's Zero Energy cyber range in all twelve runs and GPT-6 Astra in eleven (the remaining run ended early due to infrastructure issues), while GPT-5.6 Sol failed in all attempts, which AISI says it might solve given more tokens, time or different elicitation; the range took 5 months to design, build and secure for testing and "was solved the first time we used it", though a misconfiguration gave the models more access to internal systems at the start than intended and no security team actively monitors and responds; AISI says the findings "should be read as a floor, not a ceiling" [S585].
 
 ## Pitfalls
 1. Mixing versions of one family. SWE-bench full, Verified and Pro are three different task sets with three different difficulty profiles [S007] [S008] [S026].
@@ -133,3 +134,4 @@ None yet.
 - [S485] CrossSWE: Benchmarking Cross-Repository Joint Development for Coding Agents, arXiv 2611.01484, 2026-11-01
 - [S488] SLATE: A Large-Scale Benchmark for Long-Horizon API Selection in E-commerce Tool Use, arXiv 2611.03982, 2026-11-02
 - [S517] Introducing the Multimodal Knowledge Agent benchmark, Google DeepMind (blog.google; Rohan Doshi, Ben Caine), 2026-11-10
+- [S585] GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date, UK AI Security Institute, 2026-12-01
