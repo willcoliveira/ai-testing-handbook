@@ -10,7 +10,9 @@
 <voice-platform-vendor-under-evaluation>
 <member-platform-name>
 /\b[A-Z]{2,6}-\d{3,5}\b/
-/\b\d{12}\b/
+# A 12-digit id (an AWS account): not the decimals of a float, which a built search index holds
+# (MiniSearch's averageFieldLength failed main on Windows, 2026-12-05).
+/(?<![\w.])\d{12}\b/
 /arn:aws:/
 /\.(internal|corp|local)\b/
 /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/
