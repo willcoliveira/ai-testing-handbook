@@ -27,6 +27,26 @@ test("--dir: a clean directory exits 0", () => {
   } finally { d.done(); }
 });
 
+// built at runtime so this file does not trip the repo scan itself
+const TWELVE = "9861248761" + "15";
+
+test("--dir: a 12-digit id on its own still exits 1", () => {
+  const d = tmp({ "page.html": `<p>account ${TWELVE} in prose</p>` });
+  try {
+    const r = run("--dir", d.dir);
+    assert.equal(r.status, 1, r.stdout);
+    assert.match(r.stdout, /page\.html:1: matches /);
+  } finally { d.done(); }
+});
+
+test("--dir: twelve decimals of a float, as in a search index, exit 0", () => {
+  const d = tmp({ "index.js": `{"averageFieldLength":[3.7462,99.${TWELVE}]}` });
+  try {
+    const r = run("--dir", d.dir);
+    assert.equal(r.status, 0, r.stdout);
+  } finally { d.done(); }
+});
+
 test("--dir: a missing directory exits 2", () => {
   assert.equal(run("--dir", "/no/such/dir").status, 2);
 });
