@@ -113,6 +113,11 @@ VitePress reads the Markdown files in place; nothing in the content is written f
 - Privacy: `tests/site/post-build.mjs` runs `check-forbidden --dir .vitepress/dist` on the built
   HTML. In CI only the example list is present (the real list is gitignored), so that check is fully
   effective only locally and in the pre-commit hook. Nothing new is exposed: the repository is public.
+  The built search index holds MiniSearch's `averageFieldLength` floats, whose decimals change with
+  the content: on 2026-12-05 one printed with twelve decimals on Windows, the account-id rule
+  `/\b\d{12}\b/` matched after the dot, and `main` went two pushes without a deploy (fixed in #68;
+  the rule is now `/(?<![\w.])\d{12}\b/`). A numeric rule in either list must not match the digits
+  after a dot; copy the change to `privacy/forbidden-strings.txt` if it holds the old form.
 - Security (review and adversarial re-test, 2026-10-04): the book accepts plain Markdown and data
   only. Off: Markdown images, Markdown attributes (`{...}`), GitHub alerts, custom containers (`:::`), snippet
   imports (`<<<`), includes (`<!--@include-->`, rejected by `gen.mjs` before the build), and code
@@ -221,8 +226,12 @@ VitePress reads the Markdown files in place; nothing in the content is written f
   refreshes included, skip it while the other site jobs still run. A failing run uploads the report
   and diff images (`playwright-report-visual`).
 - Dockerfile tag: the `FROM mcr.microsoft.com/playwright:vX.Y.Z-noble` tag in `tests/site/Dockerfile`
-  must equal the installed `@playwright/test` version; the `lint` job fails until it does. Bump both
-  together, then regenerate the baselines.
+  must equal the installed `@playwright/test` version; the `lint` job fails until it does, and the
+  `visual` job fails with "Executable doesn't exist" because the old image lacks the new browser
+  build. Bump both together, then let the `visual` job decide: 1.63 to 1.64 and 1.64 to 1.65 kept
+  the baselines, so regenerate them only when it fails on pixels. Microsoft re-pushes tags (by
+  2026-12-05 `v1.64.1-noble` pointed at a newer digest than the pinned one), so take the digest on
+  the day of the bump and keep it.
 - Deploy: a push to `main` runs `deploy` after `test`, `lint` and `e2e` pass: a production build
   (no `SITE_TEST`) uploaded with `upload-pages-artifact` and published with `deploy-pages`
   (Settings > Pages > Source: GitHub Actions). Then `smoke` runs the `@smoke` tests on Chromium
@@ -236,4 +245,8 @@ VitePress reads the Markdown files in place; nothing in the content is written f
   `tests/site/Dockerfile` and ignores tag version updates, since the tag follows `@playwright/test`
   by hand (the Dockerfile comment has the command that prints a tag's digest); the ignore names the
   image `playwright`, its repository path without the registry host, because Dependabot matches on
-  that form and an ignore written with the host matches nothing.
+  that form and an ignore written with the host matches nothing. The `devDependencies` are exact
+  pins, so a lone Playwright PR conflicts on `package*.json` once the grouped PR merges: merge
+  `main` into its branch, take `main`'s two files, set the `@playwright/test` pin again and run
+  `npm install` (the lockfile then differs from `main` in the three Playwright packages only).
+  After a follow-up commit Dependabot stops rebasing the PR; use "Update branch" on GitHub.
