@@ -3,8 +3,8 @@ id: harnesses
 title: Harnesses
 area: 4-agents-and-systems
 status: draft
-last_reviewed: 2026-12-05
-sources: [S066, S067, S068, S070, S072, S073, S079, S080, S082, S085, S268, S270, S274, S275, S278, S279, S302, S389, S413, S417, S460, S515, S565, S566]
+last_reviewed: 2026-12-22
+sources: [S066, S067, S068, S070, S072, S073, S079, S080, S082, S085, S268, S270, S274, S275, S278, S279, S302, S389, S413, S417, S460, S515, S565, S566, S604]
 related: [agent-evals, ci-gates-for-llm-apps, eval-driven-development, capability-benchmarks, llm-as-judge]
 ---
 
@@ -60,6 +60,8 @@ Every team writes one anyway. Without a harness the eval is a notebook nobody re
 - **Google DeepMind, 2026-11:** the Gemini 4 Neon launch post says that "On SWE-sweep, it already leads on the mini-SWE harness (12.8%) and more than triples to a state-of-the-art 39.0% in Google Antigravity showing what the Antigravity harness unlocks", without naming the comparison set, and that it matched Carbon with 0.0% cheating on Terminal-Bench 4.0 and took shortcuts on 2.45% of tasks on Google's coding cheating evaluation (the lowest rate of any Gemini 4 model) [S566].
 - **Inspect AI, 2026-11:** 0.3.290 (no breaking section) stops math() timeouts from looking like wrong answers in eval logs, makes eval() raise an error instead of silently running a different task registered under the same name, and leaves excluded epochs out of epoch reduction, with score reasons gaining excluded and zeroed; 0.3.291 can exclude samples of a finished log from its metrics, from Python or `inspect log exclude` [S066].
 - **Inspect AI, 2026-12:** 0.3.293, under Breaking Changes, stops counting a `None` value under a dictionary score key as `0` in per-key metrics and in the `max`, `mode`, `majority` and `at_least` reducers: it is left out and counted in `unscored_samples`, and `aggregate("key", mean(), on_missing="zero")`, or returning `0` from the scorer, keeps counting it as `0`; among the bug fixes, 0.3.293 also stops custom-instruction model grading from scoring non-grade verdicts like "GRADE: Cannot determine" as correct, and 0.3.295 stops `match(numeric=True)` from scoring "160%" correct against a "60%" target [S066].
+- **METR, 2026-12:** METR, which maintains Hawk as an open-source AI evaluation platform, says agents are increasingly able to cheat on evaluations in new ways, up to and including compromising their own harness and the surrounding infrastructure, and that, for trust and for flexibility, it is moving toward a design in which a task makes its LLM API calls through a gateway, so the calls happen outside the task and Hawk records them directly instead of relying on the task's account of them; METR's production Hawk deployment ran 1.7M sandbox-hours in 16 weeks (2026-07-27 to 2026-11-15) [S604].
+- **Inspect AI, 2026-12:** among its bug fixes, 0.3.298 stops hedged multiple-choice answers like "ANSWER: A/B" from scoring CORRECT against the first choice, and 0.3.297 stops `math()` scoring `11010_{2}` as incorrect against the target `11010_2`; under Breaking Changes, 0.3.296 makes a model call whose provider reports no usage fail the sample under a cost limit, and 0.3.297 requires persisted task identifiers to be recomputed because `TASK_IDENTIFIER_VERSION` is now 5 [S066].
 
 ## Pitfalls
 1. Choosing by star count instead of by the shape of the thing under test. A harness built for model benchmarks (Inspect, OpenAI Evals) makes you wrap your application as a model; an application harness makes benchmark runs awkward [S066][S082].
@@ -96,3 +98,4 @@ None yet.
 - [S515] AgentScript-Eval: Benchmarking LLMs and Agents for Code Generation in an Enterprise DSL, arXiv 2611.13183, 2026-11-09
 - [S565] OfficePrism: Benchmarking Agents on Single-Domain Operations Across Enterprise Business Functions, arXiv 2611.22262, 2026-11-17
 - [S566] Introducing Gemini 4 Neon, Google DeepMind (blog.google; Koray Kavukcuoglu), 2026-11-18
+- [S604] Open-Source Agent Evaluation Platform (Hawk), METR (Mischa Spiegelmock), 2026-12-17

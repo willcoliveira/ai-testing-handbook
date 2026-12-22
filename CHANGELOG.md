@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.42 (2026-12-22)
+
+- Refresh of 2026-12-22: 18 new sources (S593 to S610) with 18 bullets in 13 practice files, version
+  notes for Inspect 0.3.298, promptfoo 0.128.0, Langfuse v4.101.0, Petri 3.2.0, the OpenTelemetry
+  GenAI conventions, DeepSeek V4.1 Flash and the RSP updates page, and two Hugging Face items
+  removed from the sweep list. Digest: `digests/2026-12-22.md`.
+
 ## 0.1.41 (2026-12-07)
 
 - Site maintenance of 2026-12-05 to 2026-12-07: new `cross-spawn` and `minimatch` advisories failed

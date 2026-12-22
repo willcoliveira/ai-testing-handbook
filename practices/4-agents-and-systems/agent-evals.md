@@ -3,8 +3,8 @@ id: agent-evals
 title: Agent evals
 area: 4-agents-and-systems
 status: draft
-last_reviewed: 2026-12-05
-sources: [S066, S072, S077, S078, S079, S083, S087, S088, S089, S215, S225, S228, S229, S230, S239, S251, S254, S256, S265, S266, S270, S272, S282, S298, S300, S306, S310, S315, S317, S322, S387, S390, S414, S420, S423, S428, S448, S465, S472, S476, S483, S494, S558, S572]
+last_reviewed: 2026-12-22
+sources: [S066, S072, S077, S078, S079, S083, S087, S088, S089, S215, S225, S228, S229, S230, S239, S251, S254, S256, S265, S266, S270, S272, S282, S298, S300, S306, S310, S315, S317, S322, S387, S390, S414, S420, S423, S428, S448, S465, S472, S476, S483, S494, S558, S572, S596]
 related: [harnesses, tool-use-evals, orchestrators-and-simulators, non-determinism-and-pass-rates, criteria-authoring, regulated-domain-checks, side-effects-and-state]
 ---
 
@@ -74,6 +74,7 @@ A single-turn eval scores one output. An agent's failures live in the sequence: 
 - **NVIDIA, 2026-11:** NVIDIA's NemoClaw blueprint finds recurring failures in stored agent traces (NeMo Compass), helps create tests that reproduce them (NeMo Eval Author, coding-agent skills and workflows) and accepts a harness change only when it improves both the test cases and a held-out set; in its example, two tasks run three times each went from 3/6 to 6/6 on development and 4/6 to 6/6 held out [S494].
 - **arXiv, 2026-11:** SWE-CoWork places an agent in a simulated engineering organization with 26 colleagues for each of 101 development assignments across 101 real repositories; of eleven models evaluated, the two leading models satisfy approximately 63% of fail-to-pass tests but complete fewer than 8% of assignments, providing complete requirements upfront improves fail-to-pass by approximately 16 percentage points for Seed Evolving and GPT-6 Astra yet leaves complete task success unchanged, and a requirement-level trajectory analysis finds that 31% of requirements reported as completed fail their tests (the abstract does not say for which models, or who reports completion) [S558].
 - **arXiv, 2026-11:** SWE-Recreation asks coding agents that see only rendered pixels and act through pointer and keyboard, without access to the DOM, source, logs or back-end, to rebuild 54 real applications (28 websites and 26 Android apps) against 1,446 hidden requirements, with a fixed judge grading workflows from pixel evidence and a separate post-hoc judge estimating exploration coverage; five frontier systems reach at most 0.530 weighted fidelity and 22.9% fully reproduced requirements under application-equal averaging, results the authors call descriptive [S572].
+- **arXiv, 2026-12:** KeyholeBench, piloted in three AWS scenarios that each place an evaluation cue in resource metadata (parameter tags, queue tags or the account alias), measures verbalised evaluation awareness with an LLM judge checked against human labels across seven frontier models and 1,644 analysed runs: with no cue 4-6% of runs were aware they were being evaluated and a visible cue raised this to 69-94% depending on the scenario, while denying access to the cue through IAM reduced awareness to 11-29%, removing 80-91% of the cue's effect, and most models dropped to zero; two models had a significant cost: in one scenario each, Kimi K3.1 and Gemini 4 Argon were nearly as aware with the cue denied (85% and 90%) as with it visible, in scenarios where the task needed the denied data [S596].
 
 ## Pitfalls
 1. Grading the reference trajectory as if it were the requirement. tau2-bench's docs exist because the listed actions are "one reference trajectory that solves the task", not the only correct one, and "in many tasks several distinct trajectories produce an equivalent DB end state" [S078].
@@ -130,3 +131,4 @@ None yet.
 - [S494] Use NVIDIA NeMo to Turn Agent Failures into Tests and Harness Fixes, NVIDIA, 2026-11-04
 - [S558] SWE-CoWork: Benchmarking Coding Agents as Digital Employees in Organizations, arXiv 2611.20218, 2026-11-15
 - [S572] SWE-Recreation: Benchmarking Coding Agents for Software Recreation, arXiv 2611.26311, 2026-11-19
+- [S596] KeyholeBench: Reducing Evaluation Awareness with Least Privilege, arXiv 2612.13308, 2026-12-08

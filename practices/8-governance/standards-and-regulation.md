@@ -3,8 +3,8 @@ id: standards-and-regulation
 title: Standards and regulation
 area: 8-governance
 status: draft
-last_reviewed: 2026-10-13
-sources: [S158, S159, S160, S161, S162, S163, S164, S233, S234, S244, S247, S250, S254, S257, S281, S282, S283, S291, S433]
+last_reviewed: 2026-12-22
+sources: [S158, S159, S160, S161, S162, S163, S164, S233, S234, S244, S247, S250, S254, S257, S281, S282, S283, S291, S433, S597, S598]
 related: [model-and-system-cards, frontier-safety-frameworks, red-teaming, prompt-injection, human-in-the-loop, regulated-domain-checks]
 ---
 
@@ -51,6 +51,8 @@ Steps:
 - **OWASP GenAI Security Project, 2026-08 and 2026-09:** the LLM Top 10 2026 edition, which "introduces updated rankings, expanded threat coverage, and new research grounded in thousands of real-world AI security incidents" (the ten entries are in the PDF), the Agent Control Standard, and a crosswalk that maps 51 GenAI vulnerabilities to industry frameworks [S281][S282][S283].
 - **Microsoft, 2026-09:** described how its responsible AI practices are adapting in 2026 [S291].
 - **UK AISI, 2026-10:** AISI sets out eight priorities for voluntary technical best practice at frontier developers, among them preserving and evaluating oversight mechanisms, reporting agentic AI incidents, enabling independent auditors and evaluators and measuring alignment, noting that models' growing awareness of being tested may let them mask how they would behave when deployed [S433].
+- **NIST, 2026-12:** on 2026-12-09 NIST released the draft Super Intelligence Risk Management Framework (SI RMF) 2.0, the first update to the 2023 AI RMF, which revises the guidelines in response to the July 2025 White House AI Action Plan; public comments are open until 2027-02-08 [S597].
+- **UK AISI, 2026-12:** AISI's first technical best practices for frontier AI developers cover monitoring, transparency on AI R&D acceleration and risk documentation for high-stakes activities, and each asks developers to make clear claims that can be tested, stating what they believe about the safety of their activities precisely enough that the claim could be shown to be false; AISI publishes them as documents for discussion rather than final products, and says that following them would not on its own be enough to manage the risks from frontier AI development and would not certify a developer as safe [S598].
 
 ## Pitfalls
 1. Reading "voluntary" as "optional". Procurement questionnaires quote the NIST functions whether or not anyone signed anything [S159].
@@ -82,3 +84,5 @@ None yet.
 - [S283] GenAI Security Industry Framework Crosswalk, OWASP GenAI Security Project, 2026-09-01
 - [S291] Responsible AI in 2026: how we are adapting for what's ahead, Microsoft, 2026-09-01
 - [S433] Towards technical best practice for frontier AI development, UK AI Security Institute, 2026-10-12
+- [S597] Draft Super Intelligence Risk Management Framework (SI RMF) 2.0, NIST, 2026-12-09
+- [S598] Towards safer frontier AI development: our first technical best practices, UK AI Security Institute, 2026-12-10

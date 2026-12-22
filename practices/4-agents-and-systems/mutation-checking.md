@@ -3,8 +3,8 @@ id: mutation-checking
 title: Mutation checking
 area: 4-agents-and-systems
 status: draft
-last_reviewed: 2026-11-13
-sources: [S078, S091, S092, S461, S519]
+last_reviewed: 2026-12-22
+sources: [S078, S091, S092, S461, S519, S603]
 related: [tool-use-evals, offline-probes, ai-generated-tests, ci-gates-for-llm-apps]
 ---
 
@@ -47,6 +47,7 @@ Coverage says a line ran. It does not say a test would fail if the line changed,
 - **Sierra Research, tau2-bench, 2026-07:** an example of the same idea applied to a grader rather than to tests: the v1.0.1 changelog records that a prudent extra read call zeroed the reward, a defect found by inspecting what the grader was and was not sensitive to [S078].
 - **arXiv, 2026-10:** in the BARBICAN prompt-injection gateway, a classifier stage fed text mangled by a misconfigured tokenizer failed without moving end-to-end recall: fixing it lifted the stage AUC from 0.392 to 0.855 while system recall went from 80.67% to 80.34%, and a stub answering "malicious" scored 80.77%; the authors argue that deletion experiments need substitution experiments beside them [S461].
 - **Google DeepMind, 2026-11:** to confirm that AlphaProof Code, its agentic framework for formal verification, "can tell correct code from buggy code", DeepMind reintroduced two real, previously fixed bugs into an isolated version of Signal's code, and in both cases the system produced a machine-checked proof that the buggy version was insecure; the agents generated over six million lines of Lean in a verification process that took four weeks, human experts reviewed every formal specification, and the agents audited the proof and highlighted one percent of the codebase as needing a second look by a human [S519].
+- **arXiv, 2026-12:** auditing a grader that scores an 800-scenario benchmark for non-linear video editing by deterministic checks on a final state, the author modifies stored reference trajectories in five ways; a modification that still passes is a candidate, which a coding-agent workflow then judged against the instruction, without human validation (527 candidate sites recorded); re-executed on stored final states without rerunning the evaluated agents, replacing only the scorer file turned 482 failures into passes and 412 passes into failures, and changing the surrounding code while holding the scorer file and corpus constant changed 673 verdicts [S603].
 
 ## Pitfalls
 1. Reading every survivor as a test gap. A mutation can survive because the branch is unreachable, in which case the finding is that a test's name overstates its guard, not that an assertion is missing.
@@ -64,3 +65,4 @@ None yet.
 - [S078] tau2-bench repository and changelog, Sierra Research, living (v1.0.1, 2026-07).
 - [S461] Deletion, Substitution, Repair and Transplant: component attribution in BARBICAN, a layered prompt-injection gateway for MCP, arXiv 2610.33198, 2026-10-23
 - [S519] Introducing AlphaProof Code: a breakthrough in verifying complex software at depth, Google DeepMind (Pushmeet Kohli, Swarat Chaudhuri), 2026-11-10
+- [S603] Red-Teaming the Grader: Mutation-Validated Constraint Checking for Tool-Agent Benchmarks, arXiv 2612.25276, 2026-12-15
