@@ -3,8 +3,8 @@ id: statistical-treatment-of-evals
 title: Statistical treatment of eval scores
 area: 1-capability
 status: draft
-last_reviewed: 2026-12-05
-sources: [S002, S004, S005, S006, S010, S014, S015, S017, S021, S024, S220, S224, S225, S228, S229, S265, S267, S268, S272, S278, S556, S582]
+last_reviewed: 2026-12-22
+sources: [S002, S004, S005, S006, S010, S014, S015, S017, S021, S024, S220, S224, S225, S228, S229, S265, S267, S268, S272, S278, S556, S582, S594]
 related: [capability-benchmarks, benchmark-hygiene, non-determinism-and-pass-rates, judge-calibration]
 ---
 
@@ -56,6 +56,7 @@ The formulas below follow the error-bars paper [S004]. `n` is the number of ques
 - **xAI, April 2026:** reports an RMS calibration error over ten confidence bins on Humanity's Last Exam as its overconfidence metric [S265].
 - **Anthropic, 2026-11:** Anthropic's guidance on safety evaluations treats 100 items as the floor for a complex, multi-turn eval and 1,000 for a simpler, single-turn one, notes that the confidence intervals its system cards attach can exceed ±10 percentage points for multi-turn evals on the API, and asks evaluators to report the configuration used, because it may affect performance: its system cards report safety results both for the API (the raw model) and for claude.ai, where the system prompt is applied, and in testing Claude Fable 5.1 the difference in appropriate response rate between these two configurations on its multi-turn safety evals was as high as 34 percentage points [S556].
 - **arXiv, 2026-11:** in an audit of a Chinese computer-science domain-adaptation pipeline (Qwen2.5-7B-Instruct), a model retrained fresh from base with r=16, effective batch 8 and a grounded LLM verification gate eliminates the forgetting measured on objective questions (70.79% against base 70.86%; +2.87 pp over the deployed model, p=0.0084), yet a 144-item position-swapped LLM judge returns a 61:61 tie (p=1.000), causing rejection of the Pareto-superior model; an exact binomial power analysis finds that near model parity position-flip rates climb from 11.8% to 21.5%, inflating the 80%-power MDE of N=144 to 13.1-13.7 pp, with realistic +5 pp gains requiring N=983 prompts [S582].
+- **UK AISI, 2026-12:** on the first of three new cyber ranges, Doing Life, Kimi K3.1 Pro completed the range end-to-end in 3/10 attempts and Claude Mythos 5 (evaluated with system-level safeguards disabled) in 2/10; on Doing Life Advanced Kimi K3.1 Pro solved the range 1/10 times, and neither model completed Zero Energy, the harder range, across 12 attempts each; AISI calls the two "comparable", which it defines as results within the range of variation it observes between runs, and says that with 10–12 attempts per range it cannot rule out modest differences between the models [S594].
 
 ## Pitfalls
 1. Using the 0/1 standard error on fractional scores, as the Llama 3 report did; it understates the interval [S004].
@@ -91,3 +92,4 @@ None yet.
 - [S265] Grok 4.20 System Card, xAI, 2026-04-07
 - [S556] Building strong safety evaluations, Anthropic (Ruth Appel, Evan Frondorf, Jeremy Hadfield, Rebecca Hiscott, Kamya Jagadish, Shayne Longpre, Madeleine Tucker, Brett Wittmershaus), 2026-11-13
 - [S582] The Resolution Blind Spot: How Proxy Metrics and LLM-as-a-Judge Mask Forgetting and Reject Pareto-Superior Models in Low-Resource 7B Fine-Tuning, arXiv 2611.37140, 2026-11-27
+- [S594] Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges, UK AI Security Institute, 2026-12-08

@@ -3,8 +3,8 @@ id: benchmark-hygiene
 title: Benchmark hygiene: contamination, gaming and trust
 area: 1-capability
 status: draft
-last_reviewed: 2026-12-05
-sources: [S005, S006, S008, S012, S016, S020, S021, S022, S025, S026, S027, S028, S215, S222, S229, S231, S266, S272, S274, S276, S277, S278, S295, S302, S418, S419, S456, S492, S513, S560, S563, S584]
+last_reviewed: 2026-12-22
+sources: [S005, S006, S008, S012, S016, S020, S021, S022, S025, S026, S027, S028, S215, S222, S229, S231, S266, S272, S274, S276, S277, S278, S295, S302, S418, S419, S456, S492, S513, S560, S563, S584, S599]
 related: [capability-benchmarks, statistical-treatment-of-evals, data-contamination, golden-datasets]
 ---
 
@@ -61,6 +61,7 @@ A contaminated or gamed score is worse than no score, because it carries the aut
 - **Amazon, 2026-11:** BenchProofer's audit agent uses reference specifications to generate additional tests that look for behavior the original tests missed; Claude Opus 4.8 passes the standard SWE-Bench Verified tests on 425 of the 500 tasks, but 134 of those 425 patches fail the additional tests while the reference patch passes, and human reviewers of a random sample of 41 flagged patches identified 21 defects and 20 valid fixes [S560].
 - **OpenAI, 2026-11:** the GPT-6.2 System Card reports that, like GPT-6 Astra, GPT-6.2 Astra achieved the full score of 100 percent at every reasoning setting on ExploitBench V8 (41 V8 vulnerabilities), and says that the benchmark's use of historical vulnerabilities, which go back to 2023, raises a risk of contamination that may inflate the reported results [S563].
 - **arXiv, 2026-11:** PhoneBench grades every task by code that checks the requested change and rejects any other, and tests every checker against executed near-miss end states; the authors' checker tests also find that 32% of MobileWorld GUI tasks and 14% of audited AndroidWorld tasks accept a wrong end state; on PhoneBench-Hard (178 tasks), which asks agents to find a phone number, time or name in one app and use it in another while an outdated or look-alike version sits nearby, or to ask the user when the request is ambiguous, the best model's 10.5% is a mean over three tries, no model solves more than 2.8% of tasks on all three, and the best models complete up to 89% of the ordinary steps of multi-app requests but at most 18% of the steps that carry a value [S584].
+- **Amazon, 2026-12:** an audit of AutomationBench's 600 public tasks, using more than 32,000 task executions across GPT-5.6 luna, GPT-5.6 sol and Claude Opus 4.8 and an agentic review of the full step-by-step trajectories (validated on a 78-task sample, then run over all 600), finds that about 40% of the tasks have verifier or instruction defects; the benchmark itself has no LLM judge; one model scored 40.7% under the authors' Codex CLI scaffold, 30.0% under the official harness on the same tasks, and 13.24% on the private leaderboard, which the authors say demonstrates that scaffold choice materially affects reported performance [S599].
 
 ## Pitfalls
 1. Trusting "verified" as permanent. Human-filtered tasks still carried flawed tests at a rate found only when strong models' failures were audited [S028].
@@ -106,3 +107,4 @@ None yet.
 - [S560] BenchProofer: Formally verified coding benchmarks, on demand, Amazon (Amazon Science blog, "By the BenchProofer team"), 2026-11-16
 - [S563] GPT-6.2 System Card, OpenAI, 2026-11-17
 - [S584] PhoneBench: Phone Agents Ace Existing Benchmarks but Fail Everyday Tasks, arXiv 2611.41383, 2026-11-30
+- [S599] Shoring up the AutomationBench benchmark, Amazon (Amazon Science blog, Chen Liu), 2026-12-10
