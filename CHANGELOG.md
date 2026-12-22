@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.41 (2026-12-07)
+
+- Site maintenance of 2026-12-05 to 2026-12-07: new `cross-spawn` and `minimatch` advisories failed
+  `npm audit` on every open PR, fixed in the lockfile (#66); the account-id rule of the forbidden
+  strings list matched twelve decimals of a search-index float on Windows and stopped two deploys,
+  now skips digits after a dot, with tests (#68); Playwright 1.65.2 needs the Dockerfile on
+  `v1.65.2-noble` with its digest, the visual baselines unchanged (#63). `MAINTAINING.md` records
+  the float decimals, the image tag check and the conflict of an exact-pinned Playwright PR.
+
 ## 0.1.40 (2026-12-05)
 
 - First `/revise` in revise mode: 11 How sentences in 11 practice files rewritten from quotes
