@@ -3,8 +3,8 @@ id: standards-and-regulation
 title: Standards and regulation
 area: 8-governance
 status: draft
-last_reviewed: 2026-12-22
-sources: [S158, S159, S160, S161, S162, S163, S164, S233, S234, S244, S247, S250, S254, S257, S281, S282, S283, S291, S433, S597, S598]
+last_reviewed: 2026-12-29
+sources: [S158, S159, S160, S161, S162, S163, S164, S233, S234, S244, S247, S250, S254, S257, S281, S282, S283, S291, S433, S597, S598, S618]
 related: [model-and-system-cards, frontier-safety-frameworks, red-teaming, prompt-injection, human-in-the-loop, regulated-domain-checks]
 ---
 
@@ -53,6 +53,7 @@ Steps:
 - **UK AISI, 2026-10:** AISI sets out eight priorities for voluntary technical best practice at frontier developers, among them preserving and evaluating oversight mechanisms, reporting agentic AI incidents, enabling independent auditors and evaluators and measuring alignment, noting that models' growing awareness of being tested may let them mask how they would behave when deployed [S433].
 - **NIST, 2026-12:** on 2026-12-09 NIST released the draft Super Intelligence Risk Management Framework (SI RMF) 2.0, the first update to the 2023 AI RMF, which revises the guidelines in response to the July 2025 White House AI Action Plan; public comments are open until 2027-02-08 [S597].
 - **UK AISI, 2026-12:** AISI's first technical best practices for frontier AI developers cover monitoring, transparency on AI R&D acceleration and risk documentation for high-stakes activities, and each asks developers to make clear claims that can be tested, stating what they believe about the safety of their activities precisely enough that the claim could be shown to be false; AISI publishes them as documents for discussion rather than final products, and says that following them would not on its own be enough to manage the risks from frontier AI development and would not certify a developer as safe [S598].
+- **Apollo Research, 2026-12:** Apollo proposes default terms for embedded evaluations, in which evaluators with employee-like access verify a developer's commitments, so that the results are credible independently of whether people trust the developer: access to the evidence needed (the same access as an employee doing comparable work, methods chosen independently), disclosure rights (editorial control, publication guaranteed on a fixed timetable) and meta-transparency about the limits of both; rating contractual rights rather than access already given, it finds that its pilot with OpenAI meets its bar on meta-transparency but not yet on access and disclosure [S618].
 
 ## Pitfalls
 1. Reading "voluntary" as "optional". Procurement questionnaires quote the NIST functions whether or not anyone signed anything [S159].
@@ -86,3 +87,4 @@ None yet.
 - [S433] Towards technical best practice for frontier AI development, UK AI Security Institute, 2026-10-12
 - [S597] Draft Super Intelligence Risk Management Framework (SI RMF) 2.0, NIST, 2026-12-09
 - [S598] Towards safer frontier AI development: our first technical best practices, UK AI Security Institute, 2026-12-10
+- [S618] Embedded Evaluations Must Not Depend on Trust in the Developer, Apollo Research, 2026-12-22

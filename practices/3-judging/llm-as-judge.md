@@ -3,8 +3,8 @@ id: llm-as-judge
 title: LLM-as-judge
 area: 3-judging
 status: draft
-last_reviewed: 2026-12-22
-sources: [S051, S052, S053, S054, S055, S056, S057, S058, S059, S060, S061, S066, S070, S071, S153, S213, S221, S229, S230, S252, S253, S255, S265, S270, S272, S278, S303, S445, S473, S475, S571, S586, S593]
+last_reviewed: 2026-12-29
+sources: [S051, S052, S053, S054, S055, S056, S057, S058, S059, S060, S061, S066, S070, S071, S153, S213, S221, S229, S230, S252, S253, S255, S265, S270, S272, S278, S303, S445, S473, S475, S571, S586, S593, S622]
 related: [judge-calibration, rubrics-and-pairwise, human-annotation, criteria-authoring, non-determinism-and-pass-rates]
 ---
 
@@ -57,6 +57,7 @@ Human grading does not scale and code checks cannot read prose. Zheng et al. fou
 - **arXiv, 2026-11:** a study of how numerical scoring topology (scale width, granularity, offset, symmetry and boundary placement) influences zero-shot LLM-as-a-Judge evaluation across diverse benchmarks and judge models reports that it systematically affects judge scores, calibration and robustness, particularly in judgment-intensive evaluations, that shifted and narrow ranges tend to induce some of the largest score deviations across many settings, and that stronger and larger judge models generally achieve higher discriminative validity and greater robustness to scoring-topology changes [S571].
 - **arXiv, 2026-12:** TraceFaith edits specified fields of a vision-language model's reasoning trace and gives the trace to the same model in a separate run; across four models and three multimodal science datasets, meaning-changing edits change the response in 55.5% of 14,064 matched comparisons against 0.9% for meaning-preserving paraphrases, with abstention accounting for most of the difference, and an LLM-as-a-judge misses 40.3% of the semantic edits that change a response in the primary analysis [S586].
 - **arXiv, 2026-12:** comparing holistic, joint multi-axis and independent axis-specific safety judges, the authors report that the independent axis-specific judges show overall better performance for both prompting and training paradigms; robustness experiments reveal that decomposition itself is not beneficial uniformly, and joint multi-axis training is highly robust to meaning-preserving and policy-relevant perturbations yet remains sensitive to the autoregressive ordering of its outputs; the abstract gives no figures [S593].
+- **arXiv, 2026-12:** an audit of 20 decision models for seven biases, comparing 19 open-weight models with their backbones, finds that decision models favour the first open-ended answer, follow authority statements and prefer their backbone's answers; on financial questions, an authority backing the wrong option lowers accuracy from 79% to 53%; training shrinks every cue's effect, with open-ended answer order and authority keeping the largest share; models from one backbone vary widely, so the authors say each needs its own audit before its probabilities drive decisions [S622].
 
 ## Pitfalls
 1. Position bias. With the default prompt GPT-4 gave the same verdict across a swap only 65.0% of the time and Claude-v1 23.8%; most judges favoured the first position [S051]. The survey lists position bias as task-agnostic and swapping as the standard fix [S058].
@@ -107,3 +108,4 @@ was kept as an advisory line beside the judge and never in its place. See [decis
 - [S571] Same Judgement, Different Scores: Numerical Scoring Topology in LLM-as-a-Judge Evaluation, arXiv 2611.26077, 2026-11-19
 - [S586] TraceFaith: Evaluating Behavioral Dependence on Multimodal Reasoning Traces, arXiv 2612.01762, 2026-12-01
 - [S593] Beyond the Verdict: Measuring the Effect of Semantic Factorization of Safety Judgment, arXiv 2612.10286, 2026-12-07
+- [S622] Auditing LLM-as-a-Judge Biases in Decision Models, arXiv 2612.41429, 2026-12-24
