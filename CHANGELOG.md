@@ -5,7 +5,8 @@
 - Refresh of 2026-12-28: 12 new sources (S611 to S622) with 12 bullets in 8 practice files, among
   them recovery-aware prompt injection, a metamorphic test on privileged effects and biases in
   decision models used as judges; version notes for Langfuse v4.106.0 and the OpenTelemetry GenAI
-  conventions, whose v0.1.0 release contradicts genai-tracing How step 2 (left for `/revise`).
+  conventions, whose v0.1.0 notes drop the required provider name on one span and relax it on one
+  metric, where genai-tracing How step 2 states it for all (left for `/revise`).
   Digest: `digests/2026-12-28.md`.
 
 ## 0.1.42 (2026-12-22)
