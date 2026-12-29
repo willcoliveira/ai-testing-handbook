@@ -3,8 +3,8 @@ id: guardrails
 title: Guardrails
 area: 5-safety-and-security
 status: draft
-last_reviewed: 2026-12-22
-sources: [S098, S104, S109, S114, S124, S126, S129, S135, S153, S214, S221, S233, S236, S243, S247, S254, S257, S261, S262, S266, S269, S272, S292, S294, S321, S426, S432, S451, S458, S559, S561, S606]
+last_reviewed: 2026-12-29
+sources: [S098, S104, S109, S114, S124, S126, S129, S135, S153, S214, S221, S233, S236, S243, S247, S254, S257, S261, S262, S266, S269, S272, S292, S294, S321, S426, S432, S451, S458, S559, S561, S606, S614, S619]
 related: [false-positive-protection, prompt-injection, redaction-in-telemetry, voice-agent-testing]
 ---
 
@@ -99,6 +99,8 @@ prevent safe uses of the product" [S104].
 - **arXiv, 2026-11:** treating the system-prompt choice for an LLM-as-a-judge guardrail as constrained optimisation (maximise benign pass rate while keeping the missed-attack rate below a user-specified level with finite-sample statistical control), the authors propose two procedures, one of which certifies candidate prompts on a held-out evaluation set, and report on four datasets covering prompt injection, system-prompt leakage and sensitive-information disclosure that risk-certified selection consistently respects the target missed-attack level on held-out tests, while utility improves as the permitted risk is relaxed; the abstract gives no figures [S559].
 - **OpenAI, 2026-11:** the CSAM image classifier model card evaluates on approximately 46,849 access-controlled images plus approximately 1.25M Re-LAION-5B-research images for false-positive evaluation, and reports for likely-csam a recall of 61.27% for Black-tagged examples compared with 84.48%–90.32% for the other reported race tags, using tags assigned by an LLM annotator and asking readers to treat these results as directional; it says a classifier score alone does not confirm that an image is CSAM, establish its legal status, or determine whether it must be reported [S561].
 - **OpenAI, 2026-12:** OpenAI rates the GPT-Live-1.2 frontend model, operating independently of a backend model, High for Biological and Chemical capabilities, the first time a GPT-Live model has met a High threshold in any category, and added a system message instructing it to refuse requests that could meaningfully increase a user's ability to cause biological and chemical harm; with that safety instruction in place, measured with text inputs and delegation disabled, the share of safe responses increases from 96.9% to 99.5% on the severe bio evaluation and from 58.3% to 90.3% on severe jailbreak tests [S606].
+- **Google DeepMind, 2026-12:** Google's execution-time security oversight for AI agents makes the majority of its decisions in code and invokes AI for targeted tasks when needed; in what it calls an early assessment, Google reports that when an adversarial agent targeted the system directly using an external open-source attack framework, attacks went through 4x less often than with a purely AI-based monitor, that in Gray Swan AI's evaluations of an agent using Gemini 3.8 Flash, pairing it with existing safeguards cut successful prompt injection attacks by nearly 3x compared to those safeguards alone, and that nearly 99% of actions across its live internal workflows pass without interruption; it adds that no single safeguard stops every attack [S614].
+- **OpenAI, 2026-12:** the Sound system card describes two classifiers that block policy violations, one checking the user request before generation and one checking the generated audio before delivery, including violations conveyed by vocal tone or sound effects; on an evaluation set built from synthetic requests and examples adapted from its existing voice safety evaluations, the combined block rate was lowest for self-harm (96.3%) and sexual content (96.6%), and the violations missed were lower-acuity examples of vocal delivery; the card says these evaluations focus on specific safety risks and may not reflect typical use [S619].
 
 ## Pitfalls
 1. Over-blocking treated as safe. It is a defect with a cost; see
@@ -150,3 +152,5 @@ None yet.
 - [S559] Risk-certified prompt optimization for LLM-as-a-judge guardrails, arXiv 2611.20156, 2026-11-15
 - [S561] OpenAI CSAM Image Classifier Model Card, OpenAI, 2026-11-16
 - [S606] GPT-Live-1.2 System Card, OpenAI, 2026-12-18
+- [S614] Bringing real-time security oversight to AI agents, Google DeepMind, 2026-12-21
+- [S619] Sound System Card, OpenAI, 2026-12-23
